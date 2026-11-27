@@ -1,4 +1,4 @@
-import { barbearia, mensagens } from "@/data";
+import { barbearia, mensagemWhatsApp } from "@/data";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
 
@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "./icons";
 export default function WhatsAppFloat() {
   return (
     <a
-      href={linkWhatsApp(mensagens.agendar)}
+      href={linkWhatsApp(mensagemWhatsApp)}
       target="_blank"
       rel="noopener noreferrer"
       // Só tem ícone, então o aria-label é o que o leitor de tela anuncia.

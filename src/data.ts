@@ -3,9 +3,10 @@
  * Dados da barbearia (nome, WhatsApp, endereço), serviços e preços, fotos,
  * barbeiros, depoimentos, horários e redes sociais ficam aqui.
  * Os títulos e textos fixos de cada seção ficam no próprio componente, em src/components.
+ *
+ * ATENÇÃO: a barbearia é fictícia (site modelo de portfólio). O WhatsApp e o aviso
+ * de autoria abaixo são os dados REAIS de quem desenvolveu o site.
  */
-
-import { unsplash } from "@/lib/unsplash";
 
 // ---------- Tipos ----------
 
@@ -17,10 +18,8 @@ export type Imagem = {
 
 export type Endereco = {
   rua: string;
-  bairro: string;
   cidade: string;
   uf: string;
-  cep: string;
 };
 
 export type Barbearia = {
@@ -90,14 +89,13 @@ export const barbearia: Barbearia = {
   slogan: "Corte afiado, atendimento de primeira.",
   descricao:
     "Barbearia clássica com pegada moderna no coração de São Paulo. Corte, barba e aquele café enquanto você espera.",
+  // TROQUE pelo seu número real (só dígitos: 55 + DDD + número) e pela versão formatada.
   whatsapp: "5511999999999",
   telefoneExibicao: "(11) 99999-9999",
   endereco: {
-    rua: "Rua Augusta, 2150",
-    bairro: "Jardins",
+    rua: "Rua Exemplo, 123",
     cidade: "São Paulo",
     uf: "SP",
-    cep: "01412-100",
   },
   anoFundacao: 2016,
   clientesAtendidos: "+5 mil",
@@ -105,23 +103,25 @@ export const barbearia: Barbearia = {
 };
 
 // Endereço já formatado, montado a partir dos campos acima (não precisa editar aqui).
-const { rua, bairro, cidade, uf, cep } = barbearia.endereco;
-export const enderecoLinha1 = `${rua} – ${bairro}`;
-export const enderecoLinha2 = `${cidade} – ${uf}, CEP ${cep}`;
-export const enderecoCompleto = `${enderecoLinha1}, ${enderecoLinha2}`;
+const { rua, cidade, uf } = barbearia.endereco;
+export const enderecoCompleto = `${rua} – ${cidade}, ${uf}`;
 
-// Mapa incorporado (iframe) e link "Como chegar", gerados a partir do endereço.
-export const mapaEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(enderecoCompleto)}&output=embed`;
-export const mapaLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoCompleto)}`;
+// O endereço é fictício, então o mapa mostra só a CIDADE (não a rua).
+const localMapa = encodeURIComponent(`${cidade}, ${uf}`);
+export const mapaEmbedUrl = `https://www.google.com/maps?q=${localMapa}&output=embed`;
+export const mapaLinkUrl = `https://www.google.com/maps/search/?api=1&query=${localMapa}`;
 
-// ---------- Mensagens prontas do WhatsApp ----------
+// ---------- Mensagem pronta do WhatsApp ----------
 
-export const mensagens = {
-  agendar: `Olá! Vim pelo site e gostaria de agendar um horário na ${barbearia.nome}.`,
-  duvida: `Olá! Vim pelo site da ${barbearia.nome} e tenho uma dúvida.`,
-  /** Mensagem usada no botão "Agendar" de cada card de serviço. */
-  agendarServico: (servico: string) =>
-    `Olá! Vim pelo site e gostaria de agendar o serviço "${servico}" na ${barbearia.nome}. Quais horários estão disponíveis?`,
+// Todos os botões de WhatsApp do site enviam esta mesma mensagem.
+export const mensagemWhatsApp =
+  "Olá Arthur, vi o site modelo da barbearia e quero um site assim para o meu negócio.";
+
+// ---------- Aviso de portfólio ----------
+
+export const autoria = {
+  aviso: "Projeto fictício para portfólio – desenvolvido por Arthur Stante",
+  portfolioUrl: "https://meu-portfolio-eta-ten.vercel.app/",
 };
 
 // ---------- Menu ----------
@@ -137,12 +137,12 @@ export const linksMenu: LinkMenu[] = [
 // ---------- Imagens fixas ----------
 
 export const imagemHero: Imagem = {
-  src: unsplash("1585747860715-2ba37e788b70"),
+  src: "/images/hero.jpg",
   alt: "Interior de barbearia com parede de tijolos, espelhos iluminados e cadeiras de barbeiro de couro",
 };
 
 export const imagemSobre: Imagem = {
-  src: unsplash("1512690459411-b9245aed614b"),
+  src: "/images/sobre.jpg",
   alt: "Cadeira de barbeiro clássica de couro marrom em destaque",
 };
 
@@ -216,7 +216,7 @@ export const barbeiros: Barbeiro[] = [
     especialidade: "Fundador · cortes clássicos",
     bio: "Mais de 12 anos de navalha. Especialista em cortes sociais e barbas tradicionais.",
     foto: {
-      src: unsplash("1506794778202-cad84cf45f1d"),
+      src: "/images/barbeiro-rafael.jpg",
       alt: "Retrato de Rafael Moreira, barbeiro de barba curta, vestindo suéter escuro",
     },
   },
@@ -225,7 +225,7 @@ export const barbeiros: Barbeiro[] = [
     especialidade: "Degradê e desenhos",
     bio: "Referência em fade e freestyle. Transforma qualquer corte em assinatura.",
     foto: {
-      src: unsplash("1507003211169-0a1dd7228f2d"),
+      src: "/images/barbeiro-diego.jpg",
       alt: "Retrato de Diego Santana, barbeiro sorridente de camiseta branca",
     },
   },
@@ -234,7 +234,7 @@ export const barbeiros: Barbeiro[] = [
     especialidade: "Barba e coloração",
     bio: "Cuida de barbas com paciência de artesão e manda muito bem no platinado.",
     foto: {
-      src: unsplash("1500648767791-00dcc994a43e"),
+      src: "/images/barbeiro-lucas.jpg",
       alt: "Retrato de Lucas Andrade, barbeiro sorridente de camisa social e suéter",
     },
   },
@@ -244,35 +244,35 @@ export const barbeiros: Barbeiro[] = [
 
 export const galeria: Imagem[] = [
   {
-    src: unsplash("1567894340315-735d7c361db0"),
+    src: "/images/galeria-1.jpg",
     alt: "Barbeiro finalizando corte degradê em cliente de cabelo crespo",
   },
   {
-    src: unsplash("1599351431202-1e0f0137899a"),
+    src: "/images/galeria-2.jpg",
     alt: "Barbeiro tatuado acertando o contorno da barba com navalha",
   },
   {
-    src: unsplash("1622286342621-4bd786c2447c"),
+    src: "/images/galeria-3.jpg",
     alt: "Corte texturizado com laterais em degradê sendo finalizado",
   },
   {
-    src: unsplash("1647140655214-e4a2d914971f"),
+    src: "/images/galeria-4.jpg",
     alt: "Barbeiro aparando o cabelo do cliente com tesoura e pente",
   },
   {
-    src: unsplash("1503951914875-452162b0f3f1"),
+    src: "/images/galeria-5.jpg",
     alt: "Cliente recostado na cadeira durante barbear com navalha em ambiente escuro",
   },
   {
-    src: unsplash("1532710093739-9470acff878f"),
+    src: "/images/galeria-6.jpg",
     alt: "Barba com espuma de barbear sendo preparada para a navalha",
   },
   {
-    src: unsplash("1596728325488-58c87691e9af"),
+    src: "/images/galeria-7.jpg",
     alt: "Barbeiro aparando a barba de cliente com máquina",
   },
   {
-    src: unsplash("1605497788044-5a32c7078486"),
+    src: "/images/galeria-8.jpg",
     alt: "Barbeiro de avental secando o cabelo de cliente sorridente após o corte",
   },
 ];
@@ -325,16 +325,16 @@ export const redesSociais: RedeSocial[] = [
   {
     nome: "Instagram",
     usuario: "@barbearianavalha",
-    url: "https://www.instagram.com/barbearianavalha",
+    url: "#",
   },
   {
     nome: "Facebook",
     usuario: "Barbearia Navalha",
-    url: "https://www.facebook.com/barbearianavalha",
+    url: "#",
   },
   {
     nome: "TikTok",
     usuario: "@barbearianavalha",
-    url: "https://www.tiktok.com/@barbearianavalha",
+    url: "#",
   },
 ];

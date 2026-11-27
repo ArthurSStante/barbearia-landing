@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { barbearia, imagemHero, mensagens } from "@/data";
+import { barbearia, imagemHero, mensagemWhatsApp } from "@/data";
 import { classesBotao } from "@/lib/botao";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -9,7 +9,7 @@ export default function Hero() {
     <section
       id="inicio"
       aria-labelledby="titulo-hero"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-18"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-25"
     >
       {/* Foto de fundo. `preload` (substituto do antigo `priority` no Next 16)
           carrega esta imagem primeiro, pois é a maior coisa visível ao abrir o site.
@@ -46,7 +46,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <WhatsAppButton mensagem={mensagens.agendar} texto="Agendar pelo WhatsApp" tamanho="lg" />
+            <WhatsAppButton mensagem={mensagemWhatsApp} texto="Agendar pelo WhatsApp" tamanho="lg" />
             <a href="#servicos" className={classesBotao("claro", "lg")}>
               Ver serviços e preços
             </a>

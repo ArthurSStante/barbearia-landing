@@ -1,4 +1,4 @@
-import { mensagens, servicos } from "@/data";
+import { mensagemWhatsApp, servicos } from "@/data";
 import { formatarDuracao, formatarPreco } from "@/lib/format";
 import { ClockIcon } from "./icons";
 import SectionTitle from "./SectionTitle";
@@ -42,7 +42,7 @@ export default function Services() {
               </div>
 
               <WhatsAppButton
-                mensagem={mensagens.agendarServico(s.nome)}
+                mensagem={mensagemWhatsApp}
                 texto="Agendar"
                 contexto={`${s.nome} pelo WhatsApp`}
                 variante={s.destaque ? "solid" : "outline"}

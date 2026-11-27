@@ -1,4 +1,4 @@
-import { barbearia, linksMenu, mensagens, redesSociais, type RedeSocial } from "@/data";
+import { autoria, barbearia, linksMenu, mensagemWhatsApp, redesSociais, type RedeSocial } from "@/data";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "./icons";
 import Logo from "./Logo";
 import WhatsAppButton from "./WhatsAppButton";
@@ -21,7 +21,7 @@ export default function Footer() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">{barbearia.slogan}</p>
           <WhatsAppButton
-            mensagem={mensagens.duvida}
+            mensagem={mensagemWhatsApp}
             texto={barbearia.telefoneExibicao}
             contexto={`– falar com a ${barbearia.nome} no WhatsApp`}
             variante="outline"
@@ -49,11 +49,10 @@ export default function Footer() {
               const Icone = iconeRede[rede.nome];
               return (
                 <li key={rede.nome}>
+                  {/* Links de exemplo ("#"): a barbearia é fictícia e não tem redes reais. */}
                   <a
                     href={rede.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${rede.nome} da ${barbearia.nome}: ${rede.usuario} (abre em nova aba)`}
+                    aria-label={`${rede.nome} da ${barbearia.nome} (link de exemplo)`}
                     className="inline-flex size-11 items-center justify-center rounded-full border border-line text-cream transition-colors hover:border-gold hover:text-gold"
                   >
                     <Icone className="size-5" />
@@ -65,9 +64,21 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-6xl border-t border-line px-4 pt-6 text-xs text-muted md:px-6">
+      <div className="mx-auto mt-12 max-w-6xl space-y-2 border-t border-line px-4 pt-6 text-xs text-muted md:px-6">
+        {/* Aviso de portfólio com link para o site de quem desenvolveu. */}
         <p>
-          © {barbearia.nome}. Todos os direitos reservados. Projeto fictício de portfólio · Fotos:{" "}
+          <a
+            href={autoria.portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-cream underline underline-offset-2 hover:text-gold"
+          >
+            {autoria.aviso}
+            <span className="sr-only"> (abre o portfólio em nova aba)</span>
+          </a>
+        </p>
+        <p>
+          © {barbearia.nome} (marca fictícia). Fotos:{" "}
           <a
             href="https://unsplash.com"
             target="_blank"

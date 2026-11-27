@@ -19,15 +19,17 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-// Texto que aparece no Google e na aba do navegador. Cidade e bairro vêm de src/data.ts.
-const { bairro, cidade } = barbearia.endereco;
+// Texto que aparece na aba do navegador e ao compartilhar o link. A cidade vem de src/data.ts.
+const { cidade } = barbearia.endereco;
 const titulo = `${barbearia.nome} | Barbearia em ${cidade} – Corte e Barba`;
-const descricao = `Corte masculino, barba na navalha e degradê no bairro ${bairro}, em ${cidade}. Veja preços e agende pelo WhatsApp.`;
+const descricao = `Site modelo de barbearia (projeto fictício de portfólio): corte, barba na navalha e degradê em ${cidade}.`;
 
 // Título, descrição e prévia ao compartilhar o link (Open Graph: WhatsApp, Facebook etc.).
 export const metadata: Metadata = {
   title: titulo,
   description: descricao,
+  // Site fictício: pede ao Google e outros buscadores para não indexar a página nem seguir os links.
+  robots: { index: false, follow: false },
   openGraph: {
     title: titulo,
     description: descricao,

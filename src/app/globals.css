@@ -56,11 +56,11 @@
     }
   }
 
-  /* O header é fixo (altura ~4.5rem): essa margem evita que ele cubra o título
-     da seção quando o usuário clica num link âncora. */
+  /* O header é fixo (faixa de aviso + menu = 6.25rem): essa margem evita que ele
+     cubra o título da seção quando o usuário clica num link âncora. */
   section[id],
   main[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 7rem;
   }
 }
 

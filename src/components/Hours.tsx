@@ -1,12 +1,10 @@
 import {
   barbearia,
   enderecoCompleto,
-  enderecoLinha1,
-  enderecoLinha2,
   horarios,
   mapaEmbedUrl,
   mapaLinkUrl,
-  mensagens,
+  mensagemWhatsApp,
 } from "@/data";
 import { classesBotao } from "@/lib/botao";
 import { MapPinIcon } from "./icons";
@@ -43,16 +41,12 @@ export default function Hours() {
             <h3 className="mt-8 font-display text-xl font-bold text-cream">Endereço</h3>
             <address className="mt-3 flex gap-2 not-italic leading-relaxed text-muted">
               <MapPinIcon className="mt-0.5 size-5 shrink-0 text-gold" />
-              <span>
-                {enderecoLinha1}
-                <br />
-                {enderecoLinha2}
-              </span>
+              <span>{enderecoCompleto}</span>
             </address>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <WhatsAppButton
-                mensagem={mensagens.agendar}
+                mensagem={mensagemWhatsApp}
                 texto="Agendar horário"
                 contexto="pelo WhatsApp"
               />
@@ -60,11 +54,11 @@ export default function Hours() {
                 href={mapaLinkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Como chegar: abrir ${enderecoCompleto} no Google Maps (nova aba)`}
+                aria-label={`Ver no mapa: ${barbearia.endereco.cidade} no Google Maps (nova aba)`}
                 className={classesBotao("outline", "md")}
               >
                 <MapPinIcon className="size-4" />
-                Como chegar
+                Ver no mapa
               </a>
             </div>
           </div>

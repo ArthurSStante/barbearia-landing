@@ -1,4 +1,4 @@
-import { barbearia, linksMenu, mensagens } from "@/data";
+import { autoria, barbearia, linksMenu, mensagemWhatsApp } from "@/data";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import WhatsAppButton from "./WhatsAppButton";
@@ -7,6 +7,12 @@ import WhatsAppButton from "./WhatsAppButton";
 export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/85 backdrop-blur">
+      {/* Faixa discreta avisando que o site é um modelo. Fica DENTRO do header fixo,
+          então a altura total do header passa a ser 1.75rem (faixa) + 4.5rem (menu) = 6.25rem.
+          Se mudar a altura daqui, ajuste o pt-25 do Hero e o scroll-margin-top do globals.css. */}
+      <p className="flex h-7 items-center justify-center overflow-hidden whitespace-nowrap border-b border-line/60 bg-ink-soft px-2 text-[10px] text-muted sm:text-xs">
+        {autoria.aviso}
+      </p>
       {/* `relative` serve de referência para o painel do menu mobile (absolute). */}
       <div className="relative mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
         {/* whitespace-nowrap: impede o nome de quebrar em duas linhas em telas médias. */}
@@ -33,7 +39,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <WhatsAppButton
-            mensagem={mensagens.agendar}
+            mensagem={mensagemWhatsApp}
             texto="Agendar"
             contexto={`horário na ${barbearia.nome} pelo WhatsApp`}
             tamanho="sm"
@@ -42,7 +48,7 @@ export default function Header() {
               assim o JavaScript enviado ao navegador fica pequeno. */}
           <MobileMenu links={linksMenu}>
             <WhatsAppButton
-              mensagem={mensagens.agendar}
+              mensagem={mensagemWhatsApp}
               texto="Agendar pelo WhatsApp"
               tamanho="lg"
               className="w-full"
