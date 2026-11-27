@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * Paleta da marca: definida UMA vez aqui, em variáveis CSS.
+ * Contraste (WCAG AA): dourado sobre preto ≈ 8:1; texto preto sobre dourado ≈ 8:1.
+ * Nunca use texto branco sobre dourado.
+ */
+:root {
+  --ink: #0a0a0a; /* fundo principal (preto) */
+  --ink-soft: #141414; /* fundo de seções alternadas */
+  --ink-card: #1c1c1c; /* fundo de cards */
+  --line: #2e2e2e; /* bordas sutis */
+  --gold: #c9a227; /* destaque dourado */
+  --gold-light: #e0bd4f; /* hover dos botões dourados */
+  --cream: #f5f2ea; /* texto principal (branco quente) */
+  --muted: #b3ada0; /* texto secundário (≈ 9:1 sobre o preto) */
+}
+
+/*
+ * O bloco @theme transforma as variáveis acima em classes do Tailwind
+ * (ex.: --color-gold vira bg-gold, text-gold, border-gold).
+ */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-card: var(--ink-card);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+
+  /* Fontes carregadas no layout.tsx via next/font (variáveis CSS). */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+/*
+ * Estilos base dentro de @layer base: assim as classes do Tailwind usadas nos
+ * componentes (ex.: outline-none) conseguem sobrescrever estas regras quando preciso.
+ * (As cores de fundo e texto do body estão no próprio <body>, em layout.tsx.)
+ */
+@layer base {
+  /* Foco visível em TODOS os elementos interativos (links, botões, iframe...).
+     :focus-visible só aparece na navegação por teclado, não no clique do mouse.
+     O offset afasta o contorno do elemento, então ele aparece até em botões dourados. */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Rolagem suave nos links do menu, só para quem não pediu "reduzir movimento". */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* O header é fixo (altura ~4.5rem): essa margem evita que ele cubra o título
+     da seção quando o usuário clica num link âncora. */
+  section[id],
+  main[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Desliga animações/transições para quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
