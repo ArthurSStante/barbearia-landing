@@ -14,13 +14,14 @@ export default function Header() {
         {autoria.aviso}
       </p>
       {/* `relative` serve de referência para o painel do menu mobile (absolute). */}
-      <div className="relative mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
-        {/* whitespace-nowrap: impede o nome de quebrar em duas linhas em telas médias. */}
+      <div className="relative mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 md:px-6">
+        {/* whitespace-nowrap: impede o nome de quebrar em duas linhas.
+            No celular a fonte é um pouco menor para o nome completo caber ao lado dos botões. */}
         <a
           href="#inicio"
-          className="whitespace-nowrap font-display text-xl font-bold tracking-wide text-cream lg:text-2xl"
+          className="whitespace-nowrap font-display text-lg font-bold text-cream sm:text-xl sm:tracking-wide lg:text-2xl"
         >
-          <Logo compactoNoCelular />
+          <Logo compactoEmTelaPequena />
           <span className="sr-only"> – voltar ao início</span>
         </a>
 

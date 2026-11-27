@@ -28,8 +28,6 @@ export type Barbearia = {
   descricao: string;
   /** Só dígitos: 55 (Brasil) + DDD + número. Usado nos links do WhatsApp. */
   whatsapp: string;
-  /** Mesmo número, formatado para exibir na tela. */
-  telefoneExibicao: string;
   endereco: Endereco;
   anoFundacao: number;
   /** Números de credibilidade exibidos no Hero. */
@@ -90,8 +88,8 @@ export const barbearia: Barbearia = {
   descricao:
     "Barbearia clássica com pegada moderna no coração de São Paulo. Corte, barba e aquele café enquanto você espera.",
   // WhatsApp do desenvolvedor (contato real). Só dígitos: 55 + DDD + número.
+  // O número só vai dentro dos links; não aparece escrito na página.
   whatsapp: "5516993230603",
-  telefoneExibicao: "(16) 99323-0603",
   endereco: {
     rua: "Rua Exemplo, 123",
     cidade: "São Paulo",

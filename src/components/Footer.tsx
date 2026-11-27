@@ -22,8 +22,7 @@ export default function Footer() {
           <p className="mt-3 text-sm leading-relaxed text-muted">{barbearia.slogan}</p>
           <WhatsAppButton
             mensagem={mensagemWhatsApp}
-            texto={barbearia.telefoneExibicao}
-            contexto={`– falar com a ${barbearia.nome} no WhatsApp`}
+            texto="Fale no WhatsApp"
             variante="outline"
             className="mt-6"
           />
