@@ -89,9 +89,9 @@ export const barbearia: Barbearia = {
   slogan: "Corte afiado, atendimento de primeira.",
   descricao:
     "Barbearia clássica com pegada moderna no coração de São Paulo. Corte, barba e aquele café enquanto você espera.",
-  // TROQUE pelo seu número real (só dígitos: 55 + DDD + número) e pela versão formatada.
-  whatsapp: "5511999999999",
-  telefoneExibicao: "(11) 99999-9999",
+  // WhatsApp do desenvolvedor (contato real). Só dígitos: 55 + DDD + número.
+  whatsapp: "5516993230603",
+  telefoneExibicao: "(16) 99323-0603",
   endereco: {
     rua: "Rua Exemplo, 123",
     cidade: "São Paulo",
