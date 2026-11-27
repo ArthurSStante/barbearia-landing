@@ -109,9 +109,14 @@ const localMapa = encodeURIComponent(`${cidade}, ${uf}`);
 export const mapaEmbedUrl = `https://www.google.com/maps?q=${localMapa}&output=embed`;
 export const mapaLinkUrl = `https://www.google.com/maps/search/?api=1&query=${localMapa}`;
 
+// ---------- Agendamento online ----------
+
+// Página do sistema de agendamento (outro projeto). Os botões "Agendar" levam para cá.
+export const agendamentoUrl = "https://barbearia-agendamento-topaz.vercel.app/agendar";
+
 // ---------- Mensagem pronta do WhatsApp ----------
 
-// Todos os botões de WhatsApp do site enviam esta mesma mensagem.
+// Botões de WhatsApp (rodapé e botão flutuante) enviam esta mensagem.
 export const mensagemWhatsApp =
   "Olá Arthur, vi o site modelo da barbearia e quero um site assim para o meu negócio.";
 

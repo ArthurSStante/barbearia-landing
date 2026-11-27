@@ -2,7 +2,9 @@
 
 ## Objetivo
 Landing page de uma barbearia fictícia chamada "Barbearia Navalha".
-Meta principal: levar o visitante a clicar no WhatsApp para agendar.
+Meta principal: levar o visitante à página de agendamento online
+(https://barbearia-agendamento-topaz.vercel.app/agendar, outro projeto).
+O WhatsApp fica no rodapé e no botão flutuante, para contato.
 
 ## Stack
 - Next.js (App Router) + TypeScript
@@ -13,7 +15,7 @@ Meta principal: levar o visitante a clicar no WhatsApp para agendar.
 
 ## Estrutura da página (nesta ordem)
 1. Header: logo, menu âncora e botão "Agendar"
-2. Hero: título forte, imagem e botão WhatsApp
+2. Hero: título forte, imagem e botão "Agendar horário"
 3. Serviços e preços em cards
 4. Sobre a barbearia e os barbeiros
 5. Galeria de cortes
@@ -23,6 +25,7 @@ Meta principal: levar o visitante a clicar no WhatsApp para agendar.
 
 ## Regras
 - Mobile first. Testar em 375px, 768px e 1440px.
+- Botões "Agendar" usam o componente AgendarButton (link em agendamentoUrl, src/data.ts).
 - Botões WhatsApp usam https://wa.me/55XXXXXXXXXXX?text=... com mensagem pronta.
 - Componentes pequenos, um por seção, em src/components.
 - Textos em português do Brasil.

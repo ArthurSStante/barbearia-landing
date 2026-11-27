@@ -1,7 +1,7 @@
-import { autoria, barbearia, linksMenu, mensagemWhatsApp } from "@/data";
+import { autoria, barbearia, linksMenu } from "@/data";
+import AgendarButton from "./AgendarButton";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
-import WhatsAppButton from "./WhatsAppButton";
 
 /** Cabeçalho fixo no topo: logo, menu âncora e botão "Agendar". */
 export default function Header() {
@@ -39,21 +39,11 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <WhatsAppButton
-            mensagem={mensagemWhatsApp}
-            texto="Agendar"
-            contexto={`horário na ${barbearia.nome} pelo WhatsApp`}
-            tamanho="sm"
-          />
+          <AgendarButton texto="Agendar" contexto={`horário na ${barbearia.nome}`} tamanho="sm" />
           {/* O menu mobile recebe os links e o botão prontos daqui (componente do servidor),
               assim o JavaScript enviado ao navegador fica pequeno. */}
           <MobileMenu links={linksMenu}>
-            <WhatsAppButton
-              mensagem={mensagemWhatsApp}
-              texto="Agendar pelo WhatsApp"
-              tamanho="lg"
-              className="w-full"
-            />
+            <AgendarButton texto="Agendar horário" tamanho="lg" className="w-full" />
           </MobileMenu>
         </div>
       </div>

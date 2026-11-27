@@ -1,6 +1,6 @@
 # Barbearia Navalha — landing page
 
-Landing page de uma barbearia fictícia: um site modelo para portfólio, desenvolvido por Arthur Stante. O endereço e as redes sociais são de exemplo; os botões de WhatsApp levam ao contato do desenvolvedor. A página tem `noindex, nofollow` para não aparecer no Google.
+Landing page de uma barbearia fictícia: um site modelo para portfólio, desenvolvido por Arthur Stante. Os botões "Agendar" levam ao sistema de agendamento online ([barbearia-agendamento](https://barbearia-agendamento-topaz.vercel.app/agendar), outro projeto); o WhatsApp do rodapé e o botão flutuante levam ao contato do desenvolvedor. O endereço e as redes sociais são de exemplo. A página tem `noindex, nofollow` para não aparecer no Google.
 
 Feita com Next.js 16 (App Router), React 19, TypeScript e Tailwind CSS 4. Não tem banco de dados.
 
@@ -23,6 +23,7 @@ npm run build
 | Quero mudar...                                   | Arquivo                                   |
 | ------------------------------------------------ | ----------------------------------------- |
 | Nome, WhatsApp, endereço, preços, fotos, horários | `src/data.ts`                             |
+| Link dos botões "Agendar"                        | `src/data.ts` (`agendamentoUrl`)          |
 | Mensagem pronta do WhatsApp                      | `src/data.ts` (`mensagemWhatsApp`)        |
 | Aviso de portfólio (faixa do topo e rodapé)      | `src/data.ts` (`autoria`)                 |
 | Títulos e textos de uma seção                    | o componente da seção em `src/components` |

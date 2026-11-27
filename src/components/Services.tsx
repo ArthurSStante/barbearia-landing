@@ -1,8 +1,8 @@
-import { mensagemWhatsApp, servicos } from "@/data";
+import { servicos } from "@/data";
 import { formatarDuracao, formatarPreco } from "@/lib/format";
+import AgendarButton from "./AgendarButton";
 import { ClockIcon } from "./icons";
 import SectionTitle from "./SectionTitle";
-import WhatsAppButton from "./WhatsAppButton";
 
 /** Cards de serviços com preço, duração e botão de agendamento. */
 export default function Services() {
@@ -41,10 +41,9 @@ export default function Services() {
                 </p>
               </div>
 
-              <WhatsAppButton
-                mensagem={mensagemWhatsApp}
+              <AgendarButton
                 texto="Agendar"
-                contexto={`${s.nome} pelo WhatsApp`}
+                contexto={s.nome}
                 variante={s.destaque ? "solid" : "outline"}
                 className="mt-6 w-full"
               />

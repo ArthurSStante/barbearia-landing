@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { barbearia, imagemHero, mensagemWhatsApp } from "@/data";
+import { barbearia, imagemHero } from "@/data";
 import { classesBotao } from "@/lib/botao";
-import WhatsAppButton from "./WhatsAppButton";
+import AgendarButton from "./AgendarButton";
 
 /** Primeira dobra: contém o ÚNICO h1 da página e a chamada principal para o WhatsApp. */
 export default function Hero() {
@@ -46,7 +46,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <WhatsAppButton mensagem={mensagemWhatsApp} texto="Agendar pelo WhatsApp" tamanho="lg" />
+            <AgendarButton texto="Agendar horário" tamanho="lg" />
             <a href="#servicos" className={classesBotao("claro", "lg")}>
               Ver serviços e preços
             </a>
