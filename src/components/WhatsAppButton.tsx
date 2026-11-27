@@ -9,7 +9,7 @@ type Props = {
   texto: string;
   /**
    * Complemento opcional para leitores de tela, lido DEPOIS do texto visível
-   * (ex.: texto "Agendar" + contexto "Corte masculino pelo WhatsApp").
+   * (ex.: texto "Fale" + contexto "com a barbearia no WhatsApp").
    * O nome lido sempre começa pelo texto visível, para quem usa comando de voz
    * conseguir dizer "clicar Agendar" e acionar o botão.
    */

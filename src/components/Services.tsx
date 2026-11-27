@@ -13,7 +13,7 @@ export default function Services() {
           id="titulo-servicos"
           sobretitulo="Tabela de preços"
           titulo="Serviços"
-          descricao="Escolha o serviço e agende direto pelo WhatsApp. Pagamento no Pix, débito ou crédito."
+          descricao="Escolha o serviço e agende online em menos de um minuto. Pagamento no Pix, débito ou crédito."
         />
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
